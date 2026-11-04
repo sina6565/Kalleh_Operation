@@ -1,4 +1,7 @@
-[gd_scene load_steps=4 format=3 uid="uid://player_scene"]
+[gd_scene load_steps=7 format=3 uid="uid://player_scene"]
+
+[ext_resource path="res://scripts/Player.gd" type="Script" id=1]
+[ext_resource path="res://scripts/PlayerVisuals.gd" type="Script" id=2]
 
 [node name="Player" type="CharacterBody3D" unique_id=123456789]
 script = ExtResource( 1 )
@@ -8,46 +11,51 @@ script = ExtResource( 2 )
 
 [node name="Body" type="MeshInstance3D" parent="Mesh"]
 mesh = SubResource( 1 )
-transform = Transform3D( 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 0 )
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 0)
+material_override = SubResource( 6 )
 
 [node name="Head" type="MeshInstance3D" parent="Mesh"]
 mesh = SubResource( 2 )
-transform = Transform3D( 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.6, 0 )
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.6, 0)
+material_override = SubResource( 6 )
 
 [node name="LeftWing" type="MeshInstance3D" parent="Mesh"]
 mesh = SubResource( 3 )
-transform = Transform3D( 1, 0, 0, 0, 1, 0, 0, 0, 1, -0.9, 0.9, 0 )
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.53, 0.9, 0)
+material_override = SubResource( 6 )
 
 [node name="RightWing" type="MeshInstance3D" parent="Mesh"]
 mesh = SubResource( 3 )
-transform = Transform3D( 1, 0, 0, 0, 1, 0, 0, 0, 1, 0.9, 0.9, 0 )
-
-[node name="Beak" type="MeshInstance3D" parent="Mesh"]
-mesh = SubResource( 4 )
-transform = Transform3D( 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.45, 0.5 )
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.53, 0.9, 0)
+material_override = SubResource( 6 )
 
 [node name="Collision" type="CollisionShape3D" parent="."]
 shape = SubResource( 5 )
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="."]
 
-[ext_resource path="res://scripts/Player.gd" type="Script" id=1]
-[ext_resource path="res://scripts/PlayerVisuals.gd" type="Script" id=2]
-
 [sub_resource type="SphereMesh" id=1]
-radius = 0.6
-height = 0.0
+radius = 0.57
+height = 1.9
+radial_segments = 24
+rings = 12
 
 [sub_resource type="SphereMesh" id=2]
-radius = 0.35
-height = 0.0
+radius = 0.39
+height = 0.82
+radial_segments = 20
+rings = 10
 
 [sub_resource type="BoxMesh" id=3]
-size = Vector3( 0.25, 0.6, 0.05 )
+size = Vector3(0.24, 0.72, 0.16)
 
 [sub_resource type="BoxMesh" id=4]
-size = Vector3( 0.18, 0.18, 0.5 )
+size = Vector3(0.18, 0.18, 0.5)
 
 [sub_resource type="CapsuleShape3D" id=5]
 radius = 0.4
-height = 1.0
+height = 1.2
+
+[sub_resource type="StandardMaterial3D" id=6]
+albedo_color = Color(0.09, 0.13, 0.2, 1)
+roughness = 0.58

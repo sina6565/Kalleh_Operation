@@ -1,4 +1,4 @@
-extends Node
+extends Node3D
 
 ## Procedural opening cinematic; all props are generated with built-in Godot meshes.
 const CONFIG_PATH := "res://data/game_config.json"
@@ -8,8 +8,6 @@ var _player: CharacterBody3D
 var _game_camera: Camera3D
 var _cinematic_camera: Camera3D
 var _captions: Label
-var _skip_button: Button
-var _environment_root: Node3D
 var _running := false
 
 func _ready() -> void:
@@ -55,6 +53,42 @@ func _build_cinematic_environment() -> void:
 	sign_text.modulate = Color.WHITE
 	sign_text.position = Vector3(0, 6.7, -5.42)
 	_environment_root.add_child(sign_text)
+	_build_penguin_hero()
+
+func _build_penguin_hero() -> void:
+	var penguin := Node3D.new()
+	penguin.name = "PenguinHero"
+	penguin.position = Vector3(0, 0, -3.2)
+	_environment_root.add_child(penguin)
+	var body := _add_sphere(penguin, "Body", 0.68, Vector3(0, 0.95, 0), Color("#202b3d"))
+	body.scale = Vector3(0.9, 1.2, 0.72)
+	var belly := _add_sphere(penguin, "CreamBelly", 0.52, Vector3(0, 0.9, 0.43), Color("#f4f4ed"))
+	belly.scale = Vector3(0.86, 1.0, 0.48)
+	_add_sphere(penguin, "Head", 0.43, Vector3(0, 1.78, 0.1), Color("#202b3d"))
+	_add_sphere(penguin, "LeftEye", 0.07, Vector3(-0.16, 1.82, 0.49), Color.WHITE)
+	_add_sphere(penguin, "RightEye", 0.07, Vector3(0.16, 1.82, 0.49), Color.WHITE)
+	_add_sphere(penguin, "LeftPupil", 0.035, Vector3(-0.16, 1.82, 0.55), Color("#18202b"))
+	_add_sphere(penguin, "RightPupil", 0.035, Vector3(0.16, 1.82, 0.55), Color("#18202b"))
+	var beak := _add_box(penguin, "Beak", Vector3(0.24, 0.13, 0.25), Vector3(0, 1.68, 0.53), Color("#ffad3d"))
+	beak.rotation.x = -0.15
+	var left_wing := _add_box(penguin, "LeftWing", Vector3(0.22, 0.65, 0.25), Vector3(-0.62, 0.95, 0), Color("#202b3d"))
+	var right_wing := _add_box(penguin, "RightWing", Vector3(0.22, 0.65, 0.25), Vector3(0.62, 0.95, 0), Color("#202b3d"))
+	left_wing.rotation.z = -0.18
+	right_wing.rotation.z = 0.18
+	_add_box(penguin, "LeftFoot", Vector3(0.38, 0.13, 0.42), Vector3(-0.28, 0.18, 0.12), Color("#ffad3d"))
+	_add_box(penguin, "RightFoot", Vector3(0.38, 0.13, 0.42), Vector3(0.28, 0.18, 0.12), Color("#ffad3d"))
+	var icecream_stick := _add_box(penguin, "IceCreamStick", Vector3(0.12, 0.45, 0.1), Vector3(0.7, 0.65, 0.25), Color("#d7a26e"))
+	icecream_stick.rotation.z = -0.5
+	var scoop := _add_sphere(penguin, "IceCream", 0.24, Vector3(0.78, 0.94, 0.3), Color("#f8e6c6"))
+	scoop.scale = Vector3(1.0, 1.25, 0.8)
+	var entrance_tween := create_tween()
+	penguin.position.x = -3.2
+	entrance_tween.tween_property(penguin, "position:x", 0.0, 1.25).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+	entrance_tween.tween_property(penguin, "rotation:y", 0.08, 0.2)
+	entrance_tween.tween_property(penguin, "rotation:y", 0.0, 0.2)
+	var bob := create_tween().set_loops()
+	bob.tween_property(penguin, "position:y", 0.08, 0.35)
+	bob.tween_property(penguin, "position:y", 0.0, 0.35)
 
 func _add_overheated_residents() -> void:
 	for index in range(5):
@@ -88,16 +122,16 @@ func _build_subtitles() -> void:
 	_captions.add_theme_color_override("font_color", Color("#f7fbff"))
 	_captions.layout_direction = Control.LAYOUT_DIRECTION_RTL
 	panel.add_child(_captions)
-	_skip_button = Button.new()
-	_skip_button.text = "رد کردن معرفی"
-	_skip_button.anchor_left = 1.0
-	_skip_button.anchor_right = 1.0
-	_skip_button.offset_left = -180
-	_skip_button.offset_right = -24
-	_skip_button.offset_top = 24
-	_skip_button.offset_bottom = 72
-	_skip_button.pressed.connect(_skip_intro)
-	layer.add_child(_skip_button)
+	var skip_button := Button.new()
+	skip_button.text = "رد کردن معرفی"
+	skip_button.anchor_left = 1.0
+	skip_button.anchor_right = 1.0
+	skip_button.offset_left = -180
+	skip_button.offset_right = -24
+	skip_button.offset_top = 24
+	skip_button.offset_bottom = 72
+	skip_button.pressed.connect(_skip_intro)
+	layer.add_child(skip_button)
 
 func _play_intro() -> void:
 	var config := _load_config()
