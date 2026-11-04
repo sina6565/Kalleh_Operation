@@ -1,0 +1,23 @@
+{
+  "version": 1,
+  "lanes": [-2.0, 0.0, 2.0],
+  "city": {
+    "road_width": 8.0,
+    "road_length": 120.0,
+    "block_spacing": 12.0,
+    "blocks_per_side": 5,
+    "building_colors": ["#263B61", "#314B70", "#3C416E", "#315A68", "#51476A"],
+    "sign_messages": ["KALLEH • انرژی بیشتر!", "فروشگاه شهر • پیشنهاد ویژه", "امروز یک مسیر تازه را تجربه کن"]
+  },
+  "store": [
+    {"id": "heart", "title": "جان اضافه", "description": "یک جان به بازی اضافه می‌کند.", "price": 50, "kind": "health", "amount": 1},
+    {"id": "coin_pouch", "title": "کیسه سکه", "description": "سکه‌های داخل بازی برای آزمایش فروشگاه.", "price": 0, "kind": "coins", "amount": 25}
+  ],
+  "rewarded_ad": {
+    "enabled": true,
+    "mode": "prototype", 
+    "duration_seconds": 5,
+    "coin_reward": 25,
+    "disclaimer": "تبلیغ آزمایشی است و به شبکه تبلیغاتی واقعی متصل نیست."
+  }
+}

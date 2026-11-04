@@ -1,6 +1,9 @@
-[gd_scene load_steps=5 format=3 uid="uid://level_scene"]
+[gd_scene load_steps=6 format=3 uid="uid://level_scene"]
+
+[ext_resource path="res://scripts/CityEnvironment.gd" type="Script" id=5]
 
 [node name="Level" type="Node3D" unique_id=901234567]
+script = ExtResource( 5 )
 
 [node name="Environment" type="WorldEnvironment" parent="."]
 environment = SubResource( 1 )
