@@ -1,6 +1,7 @@
 {
-  "version": 1,
+  "version": 2,
   "lanes": [-2.0, 0.0, 2.0],
+  "player": {"forward_speed": 12.0, "jump_speed": 8.5, "slide_duration": 0.8},
   "city": {
     "road_width": 8.0,
     "road_length": 120.0,
@@ -9,9 +10,23 @@
     "building_colors": ["#263B61", "#314B70", "#3C416E", "#315A68", "#51476A"],
     "sign_messages": ["KALLEH • انرژی بیشتر!", "فروشگاه شهر • پیشنهاد ویژه", "امروز یک مسیر تازه را تجربه کن"]
   },
+  "campaign": {
+    "stage_length": 300.0,
+    "collectible_chance": 0.58,
+    "stages": [
+      {"id": 1, "name": "شهر زیر آفتاب", "scene": "res://scenes/main.tscn", "theme": "heatwave"},
+      {"id": 2, "name": "بازار داغ", "scene": "res://scenes/stage_two.tscn", "theme": "market"},
+      {"id": 3, "name": "یخچال بزرگ", "scene": "res://scenes/stage_three.tscn", "theme": "freezer"}
+    ]
+  },
+  "powerups": {
+    "chill_burst": {"duration": 8.0, "speed_multiplier": 1.15, "label": "موج خنکی"},
+    "shield": {"duration": 6.0, "label": "سپر یخی"},
+    "style_dash": {"duration": 1.0, "label": "حرکت نمایشی"}
+  },
   "store": [
     {"id": "heart", "title": "جان اضافه", "description": "یک جان به بازی اضافه می‌کند.", "price": 50, "kind": "health", "amount": 1},
-    {"id": "coin_pouch", "title": "کیسه سکه", "description": "سکه‌های داخل بازی برای آزمایش فروشگاه.", "price": 0, "kind": "coins", "amount": 25}
+    {"id": "coin_pouch", "title": "کیسه بستنی", "description": "اعتبار آزمایشی داخل بازی.", "price": 0, "kind": "coins", "amount": 25}
   ],
   "rewarded_ad": {"enabled": true, "mode": "prototype", "duration_seconds": 5, "coin_reward": 25, "disclaimer": "تبلیغ آزمایشی است و به شبکه تبلیغاتی واقعی متصل نیست."},
   "intro": {
