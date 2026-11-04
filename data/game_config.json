@@ -13,11 +13,14 @@
     {"id": "heart", "title": "جان اضافه", "description": "یک جان به بازی اضافه می‌کند.", "price": 50, "kind": "health", "amount": 1},
     {"id": "coin_pouch", "title": "کیسه سکه", "description": "سکه‌های داخل بازی برای آزمایش فروشگاه.", "price": 0, "kind": "coins", "amount": 25}
   ],
-  "rewarded_ad": {
-    "enabled": true,
-    "mode": "prototype", 
-    "duration_seconds": 5,
-    "coin_reward": 25,
-    "disclaimer": "تبلیغ آزمایشی است و به شبکه تبلیغاتی واقعی متصل نیست."
+  "rewarded_ad": {"enabled": true, "mode": "prototype", "duration_seconds": 5, "coin_reward": 25, "disclaimer": "تبلیغ آزمایشی است و به شبکه تبلیغاتی واقعی متصل نیست."},
+  "intro": {
+    "durations": {"city": 3.2, "approach": 2.8, "cold_wave": 1.6, "hero": 2.2, "handoff": 1.7},
+    "city_caption": "آفتاب سوزان شهر را از پا انداخته…",
+    "factory_caption": "تنها امید شهر، کارخانه بستنی کاله است.",
+    "door_caption": "درهای کارخانه باز می‌شوند…",
+    "wave_caption": "موج خنک‌کننده به شهر می‌رسد!",
+    "hero_caption": "پنگوئن: بریم شهر رو نجات بدیم!",
+    "start_caption": ""
   }
 }
