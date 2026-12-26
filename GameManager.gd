@@ -1,27 +1,31 @@
 extends Node
 
-# سیگنال‌ها برای ارتباطِ ماژولار
-signal health_updated(new_health)
+signal health_updated(new_health: int)
+signal score_updated(new_score: int)
 signal game_over
 
-# متغیرهای تنظیمات
-var speed: float = 12.0
-var gravity: float = 20.0
-
-# وضعیتِ بازی (Game State)
 var health: int = 2
+var score: int = 0
 var is_game_running: bool = true
 
-func take_damage() -> void:
-	if not is_game_running: return
-	
-	health -= 1
+func reset_game() -> void:
+	health = 2
+	score = 0
+	is_game_running = true
 	health_updated.emit(health)
-	
-	if health <= 0:
-		trigger_game_over()
+	score_updated.emit(score)
 
-func trigger_game_over() -> void:
-	is_game_running = false
-	game_over.emit()
-	print("Game Over triggered by GameManager")
+func take_damage(amount: int = 1) -> void:
+	if not is_game_running:
+		return
+	health = maxi(health - amount, 0)
+	health_updated.emit(health)
+	if health == 0:
+		is_game_running = false
+		game_over.emit()
+
+func add_score(amount: int = 10) -> void:
+	if not is_game_running:
+		return
+	score += maxi(amount, 0)
+	score_updated.emit(score)
