@@ -1,0 +1,40 @@
+name: Godot headless validation
+
+on:
+  push:
+    branches: [main, "ops/**", "fix/**"]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: godot-validation-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  godot-validation:
+    name: Godot 4.7.1 import and main-scene smoke test
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Install Godot 4.7.1
+        uses: chickensoft-games/setup-godot@v2.4.3
+        with:
+          version: 4.7.1
+          use-dotnet: false
+          include-templates: false
+
+      - name: Verify engine version
+        run: godot --version
+
+      - name: Import and parse project resources
+        run: godot --headless --editor --path . --quit
+
+      - name: Load main scene headlessly
+        run: godot --headless --path . --quit-after 2
